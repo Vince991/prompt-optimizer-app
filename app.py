@@ -156,7 +156,7 @@ def main():
                     # Run the optimized prompt against the LLM
                     # Use Simulation Parameters
                     sim_response = client.generate(
-                        prompt=st.session_state.last_result["optimized_prompt"],
+                        prompt=st.session_state["optimized_prompt_display"],
                         temperature=config["sim_temp"],
                         max_tokens=config["sim_max_tokens"],
                         top_p=config["sim_top_p"],

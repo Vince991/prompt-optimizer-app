@@ -77,12 +77,6 @@ Prompt Alchemist 是一个基于 Python 和 Streamlit 的交互式 Prompt Engine
     if __name__ == "__main__":
         sys.argv = [
             "streamlit",
-            "run",
-            resolve_path("app.py"),
-            "--global.developmentMode=false",
-        ]
-        sys.exit(stcli.main())
-    ```
 # Prompt Alchemist (提示词炼金术师)
 
 Prompt Alchemist 是一个基于 Python 和 Streamlit 的交互式 Prompt Engineering 辅助工具，旨在帮助用户将简单的自然语言需求转化为高质量、结构化的 Prompt。
@@ -168,6 +162,56 @@ Prompt Alchemist 是一个基于 Python 和 Streamlit 的交互式 Prompt Engine
         ]
         sys.exit(stcli.main())
     ```
+# 🧙‍♂️ Prompt Alchemist (提示词炼金术师)
+
+欢迎使用 **Prompt Alchemist**！这是一个强大的 AI 辅助工具，旨在帮助你将简单的想法转化为专业的、高质量的 AI 提示词 (Prompt)。无论你是 AI 小白还是资深玩家，它都能帮你榨干大模型的潜能。
+
+## ✨ 核心功能 (Features)
+
+*   **🧠 智能优化**: 内置 10+ 种专业 Prompt Engineering 策略（如思维链 CoT、角色扮演、结构化输出等），一键提升 Prompt 质量。
+*   **⚡ 极速模拟**: 优化完成后，直接在软件内运行测试，实时查看 AI 的回复效果，所见即所得。
+*   **🌍 中英双语**: 完美支持中文和英文界面，优化结果也会根据你的选择自动适配语言。
+*   **🛡️ 灵活配置**: 
+    *   **小白模式**: 直接使用内置的 Google Gemini 模型，无需任何配置，开箱即用（每日限额 100 次）。
+    *   **极客模式**: 支持绑定你自己的 OpenAI / Claude / DeepSeek API Key，解除限制，使用你喜欢的模型。
+
+---
+
+## 🚀 如何使用 (Usage Methods)
+
+我们提供了三种使用方式，请根据你的情况选择最适合的一种：
+
+### 方式 1: 网页版 (推荐 🌟)
+无需下载，打开网页即可使用。适合手机、平板或临时使用。
+*   **访问地址**: `https://[你的应用名称].streamlit.app/` (请向开发者索要具体链接)
+*   **注意**: 由于服务器在海外，中国大陆用户可能需要网络代理才能访问。
+
+### 方式 2: 桌面版 (EXE 程序)
+适合 Windows 用户，无需安装 Python 环境，下载即用。
+1.  **下载**: 获取 `PromptAlchemist.exe` 压缩包。
+2.  **配置**: 确保文件夹内有一个 `.env` 文件（用于存放 API Key）。
+    *   如果没有，请新建一个文本文件重命名为 `.env`，并写入内容：`GOOGLE_API_KEY=你的Key`。
+3.  **运行**: 双击 `PromptAlchemist.exe` 即可启动。
+
+### 方式 3: 开发者部署 (Local Python)
+适合懂代码的开发者，可以进行二次开发。
+1.  **克隆代码**: `git clone [仓库地址]`
+2.  **安装依赖**: `pip install -r requirements.txt`
+3.  **配置环境**: 在根目录创建 `.env` 文件并填入 API Key。
+4.  **启动**: 运行 `streamlit run app.py`。
+
+---
+
+## ❓ 常见问题 (FAQ)
+
+**Q: 为什么提示“今日额度已消耗完”？**
+A: 为了防止滥用，内置的免费 API 限制每人每日 100 次。您可以等到明天，或者在侧边栏切换到 "Custom API" 模式，填入您自己的 API Key 继续使用。
+
+**Q: 为什么提示“Global API quota exceeded”？**
+A: 这意味着内置的共享 API 池已达到 Google 的总限制。请稍后再试，或使用自定义 API Key。
+
+**Q: 为什么 EXE 打不开？**
+A: 请检查是否将 `.env` 文件放在了 EXE 同级目录下。如果是首次运行，可能需要等待几秒钟加载。
 2.  使用 PyInstaller 打包:
     ```bash
     pyinstaller --onefile --additional-hooks-dir=. --add-data "ui;ui" --add-data "engine;engine" --add-data ".env;." --hidden-import=streamlit --hidden-import=google.generativeai run_app.py
@@ -238,4 +282,3 @@ Prompt Alchemist 是一个基于 Python 和 Streamlit 的交互式 Prompt Engine
 如果你是开发者或管理员，可以通过在 URL 后添加参数来跳过限制：
 *   **格式**: `https://你的应用网址.streamlit.app/?admin_key=你的密码`
 *   **示例**: `https://prompt-alchemist.streamlit.app/?admin_key=admin123`
-
