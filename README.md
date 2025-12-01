@@ -225,9 +225,17 @@ Prompt Alchemist 是一个基于 Python 和 Streamlit 的交互式 Prompt Engine
 3.  在黑色的编辑框中，严格按照以下格式粘贴你的 Key：
     ```toml
     GOOGLE_API_KEY = "这里换成你的Gemini_API_Key"
+    ADMIN_KEY = "设置一个你的管理员密码"
     ```
     *(注意：等号两边有空格，Key 用英文双引号包起来)*
 4.  点击 **"Save"**。
 5.  如果应用之前报错了，点击右上角的 **"Reboot app"** 重启应用。
 
-等待几十秒，看到 "Your app is live!"，恭喜你，部署成功！🎉 把这个 IP 地址发给朋友，他们就能访问了。
+等待几十秒，看到 "Your app is live!"，恭喜你，部署成功！🎉
+
+### 🔑 管理员功能 (Admin Features)
+为了防止 API 被滥用，系统默认限制每个用户每日只能使用 100 次。
+如果你是开发者或管理员，可以通过在 URL 后添加参数来跳过限制：
+*   **格式**: `https://你的应用网址.streamlit.app/?admin_key=你的密码`
+*   **示例**: `https://prompt-alchemist.streamlit.app/?admin_key=admin123`
+

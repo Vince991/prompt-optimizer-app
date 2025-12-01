@@ -1,10 +1,11 @@
 import streamlit as st
+import os
 from ui.sidebar import render_sidebar
 from ui.main_area import render_main_area
 from ui.utils import load_css
 from engine.llm_client import LLMClient
 from engine.optimizer import PromptOptimizer
-
+from engine.quota_manager import get_quota_manager
 from ui.i18n import TRANSLATIONS
 
 # Page Config
@@ -24,6 +25,21 @@ def main():
     if "last_result" not in st.session_state:
         st.session_state.last_result = None
 
+    # --- Quota Management ---
+    quota_manager = get_quota_manager()
+    
+    # Get User IP (Best effort for Streamlit Cloud)
+    try:
+        user_ip = st.context.headers.get("X-Forwarded-For", "local_user")
+    except:
+        user_ip = "local_user"
+
+    # Admin Bypass
+    query_params = st.query_params
+    admin_key = query_params.get("admin_key", "")
+    REAL_ADMIN_KEY = os.getenv("ADMIN_KEY", "admin123") 
+    is_admin = (admin_key == REAL_ADMIN_KEY)
+
     # Render Sidebar & Get Config
     config = render_sidebar()
     lang = config["language"]
@@ -38,7 +54,11 @@ def main():
             st.warning(t["warning_empty"])
             return
 
-        # Removed the "Please select at least one strategy" check to allow pass-through
+        # Quota Check (Only for Default Mode and Non-Admin)
+        if config["api_mode"] == "default" and not is_admin:
+            if not quota_manager.check_limit(user_ip, limit=100):
+                st.error(t["err_user_quota"])
+                return
 
         with st.spinner(t["spinner"]):
             # Initialize Backend
@@ -63,6 +83,15 @@ def main():
                 top_k=config["opt_top_k"]
             )
             
+            # Check for Global Quota Error
+            if optimized_prompt == "Error: GLOBAL_QUOTA_EXCEEDED":
+                st.error(t["err_global_quota"])
+                return
+
+            # Increment Quota (Only on success, Default Mode, Non-Admin)
+            if config["api_mode"] == "default" and not is_admin:
+                quota_manager.increment(user_ip)
+
             # Save to Session State
             st.session_state.last_result = {
                 "optimized_prompt": optimized_prompt,
@@ -89,13 +118,9 @@ def main():
         st.subheader(t["result_optimized"])
         if st.session_state.last_result:
             # Ensure the widget state is initialized from last_result if it doesn't exist
-            # (e.g. after a page reload where last_result persists but widget state might be lost)
             if "optimized_prompt_display" not in st.session_state:
                 st.session_state["optimized_prompt_display"] = st.session_state.last_result["optimized_prompt"]
             
-            # Use text_area for better readability and wrapping
-            # Note: We do NOT pass 'value=' here because we are managing the state via st.session_state[key]
-            # Passing 'value' would cause a warning when we update the session state programmatically.
             st.text_area(
                 label="Optimized Prompt",
                 height=400,
@@ -120,7 +145,7 @@ def main():
             
             if st.button(t["btn_test_run"], key="test_run_btn"):
                 with st.spinner(t["sim_running"]):
-                    # Re-initialize client (in case config changed, though usually it's same session)
+                    # Re-initialize client
                     client = LLMClient(
                         api_key=config["api_key"],
                         base_url=config["base_url"],
@@ -145,7 +170,6 @@ def main():
             # Display Simulation Result
             if current_sim_result:
                 st.info(t["sim_result"])
-                # Use a container with fixed height for scrolling if content is long
                 with st.container(height=400):
                     st.markdown(current_sim_result)
             else:

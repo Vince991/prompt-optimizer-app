@@ -39,6 +39,11 @@ class LLMClient:
                 response = model.generate_content(prompt, generation_config=generation_config)
                 return response.text
             except Exception as e:
+                # Check for ResourceExhausted (429)
+                # Note: The exact exception class depends on the google-api-core version, 
+                # but checking the string representation is a robust fallback if imports are tricky.
+                if "429" in str(e) or "ResourceExhausted" in str(e):
+                    return "Error: GLOBAL_QUOTA_EXCEEDED"
                 return f"Error generating content with Gemini: {e}"
 
         elif self.provider == "custom":

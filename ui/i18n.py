@@ -58,7 +58,9 @@ TRANSLATIONS = {
         "strat_structured": "Enforces a specific output format (JSON, etc.).",
         "strat_system_prompting": "Separates system instructions from user instructions.",
         "strat_contextual_prompting": "Adds missing context and background information.",
-        "strat_step_back": "Asks a broader, abstract question first."
+        "strat_step_back": "Asks a broader, abstract question first.",
+        "err_user_quota": "Daily limit reached. Please try again tomorrow or use Custom API.",
+        "err_global_quota": "Global API quota exceeded. Please try again tomorrow or use Custom API."
     },
     "zh": {
         "app_title": "提示词炼金术师",
@@ -119,6 +121,8 @@ TRANSLATIONS = {
         "strat_structured": "强制特定输出格式 (JSON 等)。",
         "strat_system_prompting": "将系统指令与用户指令明确分离。",
         "strat_contextual_prompting": "补充缺失的上下文和背景信息。",
-        "strat_step_back": "先提出更宏观的抽象问题 (退一步思考)。"
+        "strat_step_back": "先提出更宏观的抽象问题 (退一步思考)。",
+        "err_user_quota": "今日额度已消耗完，请明日再试或自行配置API与模型。",
+        "err_global_quota": "当前API已超额度，请明日再使用或自定义API与模型。"
     }
 }
